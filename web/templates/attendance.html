@@ -3,11 +3,11 @@
 {% block title %}Attendance Desk - Gym Management System{% endblock %}
 
 {% block content %}
-<div class="container-fluid px-4">
+<div class="container-fluid px-2 px-md-4">
     <!-- Header -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom gap-2">
         <div>
-            <h2 class="fw-bold mb-1 text-dark">
+            <h2 class="fw-bold mb-1 text-dark page-title">
                 <i class="fa-solid fa-clipboard-user text-warning me-2"></i>Daily Member Attendance Desk
             </h2>
             <p class="text-muted mb-0">Record member check-in and check-out timestamps, track workout categories, and monitor gym floor capacity.</p>
@@ -94,7 +94,7 @@
 
 <!-- Modal: Check-In Member -->
 <div class="modal fade" id="checkInModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
             <div class="modal-header bg-warning text-dark">
                 <h5 class="modal-title fw-bold"><i class="fa-solid fa-qrcode me-2"></i>Member Check-in Terminal</h5>

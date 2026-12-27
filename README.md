@@ -136,16 +136,34 @@ python -m notebook python/gym_activity_analysis.ipynb
 
 ---
 
-### C. Running the Web Portal Application
+### C. Running the Web Portal (Any Laptop & Mobile Phone)
 
-#### 1. Start the Web Server
-```powershell
+#### 1. Run Locally on Any Laptop (Windows / macOS / Linux)
+```bash
+# Install web dependencies once
+python -m pip install -r requirements.txt
+
+# Start the server (binds to 0.0.0.0 so laptops & phones on the same Wi-Fi can connect)
 python web/app.py
 ```
-*(Or double-click `web/run_website.bat`)*
+- **Windows:** Double-click `web/run_website.bat`
+- **macOS / Linux:** Run `chmod +x web/run_website.sh && ./web/run_website.sh`
 
-#### 2. Access in Web Browser
-Open: **`http://127.0.0.1:5000`**
+When the server starts, it prints both URLs:
+- **On the laptop:** `http://127.0.0.1:5000`
+- **On any mobile phone (same Wi-Fi):** `http://<YOUR-LAN-IP>:5000` (e.g., `http://192.168.1.5:5000`)
+
+#### 2. Run Anywhere Online (Public HTTPS URL for Any Phone & Laptop)
+This repository is pre-configured for **Render.com** (`render.yaml`, `Procfile`, `requirements.txt`):
+1. Sign in at [render.com](https://render.com) with your GitHub account.
+2. Click **New + → Blueprint** and select `dharshanvishva-hub/gym-membership-management-system`.
+3. Click **Apply** — Render installs dependencies, runs `gunicorn`, checks `/health`, and gives you a live `https://...onrender.com` link that works on every laptop and mobile phone!
+
+> **Note:** On Render's free tier, SQLite uses ephemeral storage (changes made online reset on redeploy/restart). The backend automatically ensures the database schema and seed data exist on startup.
+
+#### 3. Health Check & API Endpoints
+- `GET /health` — Verifies backend server + SQLite database connectivity (`{"status": "ok", "database": "connected"}`)
+- `GET /api/chart-data` — Live JSON API powering the dashboard Chart.js charts
 
 ---
 
