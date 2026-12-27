@@ -11,8 +11,6 @@
 
 ### 🌐 Live Website (Frontend + Backend + Database — Laptop & Mobile)
 - **Live App URL:** https://gym-membership-management-system-8cqu.onrender.com
-- **Backend Health Check:** https://gym-membership-management-system-8cqu.onrender.com/health
-- **Chart Data JSON API:** https://gym-membership-management-system-8cqu.onrender.com/api/chart-data
 
 ---
 
@@ -161,22 +159,16 @@ When the server starts, it prints both URLs:
 - **On any mobile phone (same Wi-Fi):** `http://<YOUR-LAN-IP>:5000` (e.g., `http://192.168.1.5:5000`)
 
 #### 2. Live Public URL (Works on Any Phone & Laptop Anywhere)
-- **Deployed Website (Frontend + Flask Backend + SQLite):** https://gym-membership-management-system-8cqu.onrender.com
-- **Health Check:** https://gym-membership-management-system-8cqu.onrender.com/health
-- **API Endpoint:** https://gym-membership-management-system-8cqu.onrender.com/api/chart-data
+- **Live App URL:** https://gym-membership-management-system-8cqu.onrender.com
 
 Both the frontend UI and Flask backend API are deployed together inside this single Render URL using `render.yaml`, `Procfile`, and `requirements.txt`.
 
 To redeploy on your own Render account:
 1. Sign in at [render.com](https://render.com) with your GitHub account.
 2. Click **New + → Blueprint** and select `dharshanvishva-hub/gym-membership-management-system`.
-3. Click **Apply** — Render installs dependencies, runs `gunicorn`, checks `/health`, and publishes a live `https://...onrender.com` link!
+3. Click **Apply** — Render installs dependencies, runs `gunicorn`, and publishes a live `https://...onrender.com` link!
 
 > **Note:** On Render's free tier, SQLite uses ephemeral storage (changes made online reset on redeploy/restart). The backend automatically ensures the database schema and seed data exist on startup.
-
-#### 3. Health Check & API Endpoints
-- `GET /health` — Verifies backend server + SQLite database connectivity (`{"status": "ok", "database": "connected"}`)
-- `GET /api/chart-data` — Live JSON API powering the dashboard Chart.js charts
 
 ---
 
